@@ -53,41 +53,47 @@
         float aspect = u_res.x / max(u_res.y, 1.0);
         vec2 p = (uv - 0.5) * vec2(aspect, 1.0);
 
-        float t = u_time * 0.45;
+        float t = u_time * 1.15;
 
-        // Swirl displacement around center (swirl = 0.1)
+        // Visible fluid swirl vortex around center
         float dist = length(p);
-        p = rot(u_swirl * 3.2 * exp(-dist * 1.4) * sin(t * 0.6 + dist * 2.0)) * p;
+        float swirlAngle = u_swirl * 6.5 * exp(-dist * 1.1) * sin(t * 0.75 - dist * 2.4);
+        p = rot(swirlAngle) * p;
 
-        // Smooth fluid mesh distortion (distortion = 0.8)
-        vec2 q = p;
-        for (int i = 0; i < 3; i++) {
+        // Strong multi-layer silk-wave domain warping (distortion = 0.8)
+        vec2 q = p * 1.25;
+        for (int i = 0; i < 4; i++) {
           float fi = float(i) + 1.0;
-          q += (u_distortion * 0.22 / fi) * vec2(
-            sin(q.y * 2.6 * fi + t * (0.9 + 0.2 * fi) + fi * 1.3),
-            cos(q.x * 2.4 * fi - t * (0.8 + 0.18 * fi) + fi * 2.1)
+          q += (u_distortion * 0.36 / fi) * vec2(
+            sin(q.y * 2.8 * fi + t * (1.05 + 0.25 * fi) + fi * 1.7),
+            cos(q.x * 2.5 * fi - t * (0.95 + 0.22 * fi) + fi * 2.3)
           );
         }
 
-        // Animated 4-node mesh control points
-        vec2 n0 = vec2(-0.45 + 0.28 * sin(t * 0.7),  0.32 + 0.22 * cos(t * 0.55));
-        vec2 n1 = vec2( 0.48 + 0.25 * cos(t * 0.6),  0.36 + 0.24 * sin(t * 0.5));
-        vec2 n2 = vec2(-0.35 + 0.30 * cos(t * 0.52), -0.36 + 0.25 * sin(t * 0.68));
-        vec2 n3 = vec2( 0.42 + 0.26 * sin(t * 0.64), -0.34 + 0.22 * cos(t * 0.48));
+        // Dynamic sweeping 4-color mesh control nodes with wider travel
+        vec2 n0 = vec2(-0.55 + 0.45 * sin(t * 0.85),  0.40 + 0.35 * cos(t * 0.65));
+        vec2 n1 = vec2( 0.55 + 0.42 * cos(t * 0.72),  0.42 + 0.38 * sin(t * 0.62));
+        vec2 n2 = vec2(-0.45 + 0.48 * cos(t * 0.68), -0.42 + 0.38 * sin(t * 0.82));
+        vec2 n3 = vec2( 0.48 + 0.44 * sin(t * 0.78), -0.38 + 0.36 * cos(t * 0.58));
 
-        float w0 = exp(-1.55 * dot(q - n0, q - n0));
-        float w1 = exp(-1.45 * dot(q - n1, q - n1));
-        float w2 = exp(-1.60 * dot(q - n2, q - n2));
-        float w3 = exp(-1.50 * dot(q - n3, q - n3));
+        // Sharper radial falloff so bright sky-blue & deep indigo bands contrast vividly
+        float w0 = exp(-3.2 * dot(q - n0, q - n0));
+        float w1 = exp(-3.0 * dot(q - n1, q - n1));
+        float w2 = exp(-2.6 * dot(q - n2, q - n2));
+        float w3 = exp(-2.8 * dot(q - n3, q - n3));
 
         float wSum = w0 + w1 + w2 + w3 + 0.0001;
         vec3 col = (C0 * w0 + C1 * w1 + C2 * w2 + C3 * w3) / wSum;
 
-        // Subtle luminous sheen for depth
-        float sheen = 0.06 * sin((q.x + q.y) * 4.2 + t);
-        col = clamp(col + sheen, 0.0, 1.0);
+        // Luminous flowing caustic ribbon highlight along the warped fold
+        float ribbon = smoothstep(0.15, 0.95, 0.5 + 0.5 * sin(q.x * 3.8 - q.y * 3.2 + t * 1.1));
+        col = mix(col, C2 * 1.12, ribbon * 0.38);
 
-        gl_FragColor = vec4(col, 1.0);
+        // Deepen troughs slightly for unmistakable 3D fluid wave contrast
+        float trough = smoothstep(0.25, 0.95, 0.5 + 0.5 * cos(q.x * 2.9 + q.y * 3.5 - t * 0.9));
+        col = mix(col, C0 * 0.72, trough * 0.32);
+
+        gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
       }
     `;
 
