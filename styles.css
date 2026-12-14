@@ -397,15 +397,20 @@ p {
   justify-content: space-between;
   padding: 28px 44px 40px;
   color: var(--white);
-  background: #072227;
-  box-shadow: 0 24px 64px rgba(6, 36, 42, 0.16);
+  background:
+    radial-gradient(circle at 20% 25%, hsl(205, 91%, 64%) 0%, transparent 55%),
+    radial-gradient(circle at 82% 28%, hsl(243, 68%, 36%) 0%, transparent 58%),
+    radial-gradient(circle at 65% 82%, hsl(211, 61%, 57%) 0%, transparent 55%),
+    hsl(216, 90%, 27%);
+  box-shadow: 0 24px 64px rgba(10, 35, 90, 0.22);
 }
 
-.hero-canvas__bg {
+.hero-canvas__shader {
   position: absolute;
   inset: 0;
-  background: url('assets/images/hero-bg.jpg') center center / cover no-repeat;
-  transform: scale(1.02);
+  width: 100%;
+  height: 100%;
+  display: block;
   z-index: 0;
 }
 
@@ -413,12 +418,13 @@ p {
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    110deg,
-    rgba(6, 26, 30, 0.66) 0%,
-    rgba(6, 26, 30, 0.28) 52%,
-    rgba(6, 26, 30, 0.42) 100%
+    115deg,
+    rgba(6, 20, 52, 0.34) 0%,
+    rgba(6, 20, 52, 0.12) 52%,
+    rgba(6, 20, 52, 0.28) 100%
   );
   z-index: 1;
+  pointer-events: none;
 }
 
 .hero-bar,

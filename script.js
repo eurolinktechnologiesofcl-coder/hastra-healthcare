@@ -8,6 +8,184 @@
   const WHATSAPP_NUMBER = '917012461442';
   const OFFICIAL_EMAIL = 'info@hastrahealth.com';
 
+  // =========================================================================
+  // WebGL MeshGradient Shader (Paper-Design style: distortion 0.8, swirl 0.1)
+  // Colors: hsl(216,90%,27%), hsl(243,68%,36%), hsl(205,91%,64%), hsl(211,61%,57%)
+  // =========================================================================
+  function initHeroMeshShader() {
+    const canvas = document.getElementById('heroMeshCanvas');
+    if (!canvas) return;
+
+    const gl = canvas.getContext('webgl', { antialias: true, alpha: false });
+    if (!gl) return; // Graceful CSS mesh gradient fallback already applied
+
+    const vertSrc = `
+      attribute vec2 a_pos;
+      varying vec2 v_uv;
+      void main() {
+        v_uv = a_pos * 0.5 + 0.5;
+        gl_Position = vec4(a_pos, 0.0, 1.0);
+      }
+    `;
+
+    const fragSrc = `
+      precision highp float;
+      varying vec2 v_uv;
+      uniform float u_time;
+      uniform vec2 u_res;
+      uniform float u_distortion;
+      uniform float u_swirl;
+
+      // Exact RGB conversions of:
+      // hsl(216, 90%, 27%), hsl(243, 68%, 36%), hsl(205, 91%, 64%), hsl(211, 61%, 57%)
+      const vec3 C0 = vec3(0.027, 0.227, 0.514);
+      const vec3 C1 = vec3(0.141, 0.114, 0.608);
+      const vec3 C2 = vec3(0.314, 0.710, 0.969);
+      const vec3 C3 = vec3(0.306, 0.569, 0.831);
+
+      mat2 rot(float a) {
+        float s = sin(a), c = cos(a);
+        return mat2(c, -s, s, c);
+      }
+
+      void main() {
+        vec2 uv = v_uv;
+        float aspect = u_res.x / max(u_res.y, 1.0);
+        vec2 p = (uv - 0.5) * vec2(aspect, 1.0);
+
+        float t = u_time * 0.45;
+
+        // Swirl displacement around center (swirl = 0.1)
+        float dist = length(p);
+        p = rot(u_swirl * 3.2 * exp(-dist * 1.4) * sin(t * 0.6 + dist * 2.0)) * p;
+
+        // Smooth fluid mesh distortion (distortion = 0.8)
+        vec2 q = p;
+        for (int i = 0; i < 3; i++) {
+          float fi = float(i) + 1.0;
+          q += (u_distortion * 0.22 / fi) * vec2(
+            sin(q.y * 2.6 * fi + t * (0.9 + 0.2 * fi) + fi * 1.3),
+            cos(q.x * 2.4 * fi - t * (0.8 + 0.18 * fi) + fi * 2.1)
+          );
+        }
+
+        // Animated 4-node mesh control points
+        vec2 n0 = vec2(-0.45 + 0.28 * sin(t * 0.7),  0.32 + 0.22 * cos(t * 0.55));
+        vec2 n1 = vec2( 0.48 + 0.25 * cos(t * 0.6),  0.36 + 0.24 * sin(t * 0.5));
+        vec2 n2 = vec2(-0.35 + 0.30 * cos(t * 0.52), -0.36 + 0.25 * sin(t * 0.68));
+        vec2 n3 = vec2( 0.42 + 0.26 * sin(t * 0.64), -0.34 + 0.22 * cos(t * 0.48));
+
+        float w0 = exp(-1.55 * dot(q - n0, q - n0));
+        float w1 = exp(-1.45 * dot(q - n1, q - n1));
+        float w2 = exp(-1.60 * dot(q - n2, q - n2));
+        float w3 = exp(-1.50 * dot(q - n3, q - n3));
+
+        float wSum = w0 + w1 + w2 + w3 + 0.0001;
+        vec3 col = (C0 * w0 + C1 * w1 + C2 * w2 + C3 * w3) / wSum;
+
+        // Subtle luminous sheen for depth
+        float sheen = 0.06 * sin((q.x + q.y) * 4.2 + t);
+        col = clamp(col + sheen, 0.0, 1.0);
+
+        gl_FragColor = vec4(col, 1.0);
+      }
+    `;
+
+    function compile(type, src) {
+      const sh = gl.createShader(type);
+      gl.shaderSource(sh, src);
+      gl.compileShader(sh);
+      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+        gl.deleteShader(sh);
+        return null;
+      }
+      return sh;
+    }
+
+    const vs = compile(gl.VERTEX_SHADER, vertSrc);
+    const fs = compile(gl.FRAGMENT_SHADER, fragSrc);
+    if (!vs || !fs) return;
+
+    const prog = gl.createProgram();
+    gl.attachShader(prog, vs);
+    gl.attachShader(prog, fs);
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+
+    gl.useProgram(prog);
+
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(
+      gl.ARRAY_BUFFER,
+      new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
+      gl.STATIC_DRAW
+    );
+
+    const aPos = gl.getAttribLocation(prog, 'a_pos');
+    gl.enableVertexAttribArray(aPos);
+    gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+    const uTime = gl.getUniformLocation(prog, 'u_time');
+    const uRes = gl.getUniformLocation(prog, 'u_res');
+    const uDistortion = gl.getUniformLocation(prog, 'u_distortion');
+    const uSwirl = gl.getUniformLocation(prog, 'u_swirl');
+
+    gl.uniform1f(uDistortion, 0.8);
+    gl.uniform1f(uSwirl, 0.1);
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.getBoundingClientRect();
+      const w = Math.max(1, Math.floor(rect.width * dpr));
+      const h = Math.max(1, Math.floor(rect.height * dpr));
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.uniform2f(uRes, canvas.width, canvas.height);
+    }
+
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    const prefersReduced =
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let isVisible = true;
+    let rafId = null;
+    const start = performance.now();
+
+    function render(now) {
+      const elapsed = (now - start) / 1000;
+      gl.uniform1f(uTime, elapsed);
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
+      if (!prefersReduced && isVisible) {
+        rafId = requestAnimationFrame(render);
+      }
+    }
+
+    if ('IntersectionObserver' in window) {
+      const visObserver = new IntersectionObserver(
+        (entries) => {
+          isVisible = entries[0].isIntersecting;
+          if (isVisible && !prefersReduced && !rafId) {
+            rafId = requestAnimationFrame(render);
+          } else if (!isVisible && rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+        },
+        { threshold: 0.01 }
+      );
+      visObserver.observe(canvas);
+    }
+
+    rafId = requestAnimationFrame(render);
+  }
+
+  initHeroMeshShader();
+
   // Floating Sticky Header & Floating WhatsApp (show after scrolling past Hero)
   const header = document.getElementById('header');
   const heroStage = document.getElementById('heroStage');
