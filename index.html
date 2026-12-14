@@ -10,9 +10,11 @@
   <meta property="og:description" content="Pure self-crosslinked hyaluronan gel designed to prevent or reduce post-operative intrauterine adhesions after hysteroscopy. 44 international patents, launched in 40+ countries." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.hastrahealth.com/" />
-  <meta property="og:image" content="assets/images/hero-product-card.jpg" />
+  <meta property="og:image" content="assets/images/hero-banner.jpg" />
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%2308333A'/%3E%3Cpath d='M9 10H15.5V15.5H20.5V10H27V26H20.5V20.5H15.5V26H9V10Z' fill='%23FFFFFF'/%3E%3Crect x='15.5' y='15.5' width='5' height='5' fill='%2314B8A6'/%3E%3C/svg%3E" />
+  <link rel="preload" as="image" href="assets/images/hero-banner.webp" type="image/webp" media="(min-width: 901px)" />
+  <link rel="preload" as="image" href="assets/images/hero-banner-mobile.webp" type="image/webp" media="(max-width: 900px)" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -38,11 +40,11 @@
       </a>
 
       <nav class="nav" id="navMenu" aria-label="Primary Navigation">
+        <a href="#enquiry" class="nav__link">Contact</a>
         <a href="#product" class="nav__link">Product</a>
         <a href="#technology" class="nav__link">Technology</a>
         <a href="#clinical-evidence" class="nav__link">Clinical Evidence</a>
         <a href="#application" class="nav__link">Application</a>
-        <a href="#enquiry" class="nav__link">Contact</a>
       </nav>
 
       <div class="header__actions">
@@ -61,50 +63,81 @@
     </div>
   </header>
 
-  <!-- Mobile Drawer -->
-  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+  <!-- Mobile Drawer (Full-screen overlay with dedicated header & close button) -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true" role="dialog" aria-label="Mobile Navigation">
+    <div class="mobile-drawer__head">
+      <a href="#top" class="brand" aria-label="Hastra Healthcare Home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 36 36" fill="none">
+            <rect width="36" height="36" rx="8" fill="#08333A"/>
+            <path d="M9 10H15.5V15.5H20.5V10H27V26H20.5V20.5H15.5V26H9V10Z" fill="#FFFFFF"/>
+            <rect x="15.5" y="15.5" width="5" height="5" fill="#14B8A6"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <strong class="brand__primary">HASTRA</strong>
+          <span class="brand__secondary">HEALTHCARE</span>
+        </span>
+      </a>
+      <button type="button" class="mobile-drawer__close" id="drawerCloseBtn" aria-label="Close Navigation Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
     <nav class="mobile-drawer__nav">
-      <a href="#product" class="mobile-drawer__link">Product</a>
-      <a href="#technology" class="mobile-drawer__link">Technology</a>
-      <a href="#clinical-evidence" class="mobile-drawer__link">Clinical Evidence</a>
-      <a href="#application" class="mobile-drawer__link">Application</a>
       <a href="#enquiry" class="mobile-drawer__link">Contact &amp; Enquiry</a>
+      <a href="#product" class="mobile-drawer__link">Product Overview</a>
+      <a href="#technology" class="mobile-drawer__link">Advanced Technology</a>
+      <a href="#clinical-evidence" class="mobile-drawer__link">Clinical Evidence</a>
+      <a href="#application" class="mobile-drawer__link">Hysteroscopic Application</a>
       <div class="mobile-drawer__cta">
-        <a href="tel:+917012461442" class="btn btn--outline btn--full">Call +91 70124 61442</a>
         <a href="#enquiry" class="btn btn--primary btn--full">Request Product Information</a>
+        <a href="https://wa.me/917012461442?text=Hello%20Hastra%20Healthcare%2C%20I%20would%20like%20to%20enquire%20about%20MateRegen%20Gel." target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp btn--full">WhatsApp +91 70124 61442</a>
+        <a href="tel:+917012461442" class="btn btn--outline btn--full">Call +91 70124 61442</a>
       </div>
     </nav>
   </div>
 
   <main id="top">
-    <!-- EDITORIAL FRAMED HERO SECTION -->
+    <!-- EDITORIAL FRAMED HERO SECTION (Optimized Hero Banner) -->
     <section class="hero-stage" id="heroStage">
       <div class="hero-canvas">
-        <canvas id="heroMeshCanvas" class="hero-canvas__shader" aria-hidden="true"></canvas>
+        <!-- Desktop Full-Bleed Optimized Banner Picture -->
+        <picture class="hero-banner-bg" aria-hidden="true">
+          <source srcset="assets/images/hero-banner.webp" type="image/webp" />
+          <img
+            src="assets/images/hero-banner.jpg"
+            alt=""
+            width="1672"
+            height="941"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </picture>
         <div class="hero-canvas__scrim" aria-hidden="true"></div>
 
         <!-- Integrated Hero Top Bar -->
         <div class="hero-bar">
           <a href="#top" class="hero-brand" aria-label="Hastra Healthcare">
             <span class="hero-brand__mark" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 36 36" fill="none">
-                <rect x="1.5" y="1.5" width="33" height="33" rx="9" stroke="rgba(255,255,255,0.65)" stroke-width="2"/>
+              <svg width="30" height="30" viewBox="0 0 36 36" fill="none">
+                <rect width="36" height="36" rx="9" fill="#08333A"/>
                 <path d="M10 10.5H15.5V15.5H20.5V10.5H26V25.5H20.5V20.5H15.5V25.5H10V10.5Z" fill="#FFFFFF"/>
-                <rect x="15.5" y="15.5" width="5" height="5" fill="#D3F99D"/>
+                <rect x="15.5" y="15.5" width="5" height="5" fill="#38BDF8"/>
               </svg>
             </span>
             <span class="hero-brand__name">Hastra<strong>Health</strong></span>
           </a>
 
-          <!-- Floating White Nav Pill (matching reference) -->
+          <!-- Floating White Nav Pill -->
           <div class="hero-nav-pill">
             <nav class="hero-nav-pill__links" aria-label="Hero Navigation">
+              <a href="#enquiry">Contact</a>
               <a href="#product">Product</a>
               <a href="#technology">Technology</a>
               <a href="#clinical-evidence">Evidence</a>
               <a href="#application">Application</a>
             </nav>
-            <a href="#enquiry" class="hero-nav-pill__cta">Work With Us</a>
+            <a href="#enquiry" class="hero-nav-pill__cta">Enquire Now</a>
           </div>
 
           <!-- Mobile Hero Menu Button -->
@@ -113,40 +146,49 @@
           </button>
         </div>
 
-        <!-- Center Monumental Display Headline -->
-        <div class="hero-center">
-          <div class="hero-kicker">MateRegen<sup>®</sup> · Intrauterine Adhesion Barrier Gel</div>
+        <!-- Left Editorial Content Stack (Leaves Right Product Area 100% Unobstructed on Desktop) -->
+        <div class="hero-content">
+          <div class="hero-kicker">MateRegen<sup>®</sup> · Self-Crosslinking Hyaluronan</div>
           <h1 class="hero-display">
-            Advancing intrauterine<br />
-            adhesion prevention.
+            Intrauterine<br />
+            barrier gel.
           </h1>
-        </div>
 
-        <!-- Bottom Editorial Row (Subtitle Left + Split CTA Right) -->
-        <div class="hero-bottom">
-          <div class="hero-bottom__copy">
-            <p class="hero-lead">
-              Self-crosslinking hyaluronan barrier gel designed for post-hysteroscopic endometrial healing and adhesion prevention.
-            </p>
-            <div class="hero-proof-strip">
-              <span>5 ml Pre-filled</span>
-              <i>·</i>
-              <span>44 Patents</span>
-              <i>·</i>
-              <span>40+ Countries</span>
-              <i>·</i>
-              <span>CE 0197</span>
-              <i>·</i>
-              <span>CDSCO Registered</span>
-            </div>
+          <!-- Mobile Uncropped Hero Banner Preview (shown <= 900px) -->
+          <div class="hero-mobile-banner">
+            <picture>
+              <source srcset="assets/images/hero-banner-mobile.webp" type="image/webp" />
+              <img
+                src="assets/images/hero-banner.jpg"
+                alt="BIOREGEN MateRegen Gel 5ml Intrauterine Adhesion Barrier Gel box, pre-filled glass syringe, delivery cannula and uterine cavity visual"
+                width="960"
+                height="540"
+                fetchpriority="high"
+                decoding="async"
+              />
+            </picture>
           </div>
 
-          <a href="#enquiry" class="hero-split-cta" aria-label="Request Product Information">
-            <span class="hero-split-cta__label">Request Product Info</span>
-            <span class="hero-split-cta__arrow" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </span>
-          </a>
+          <p class="hero-lead">
+            MateRegen<sup>®</sup> self-crosslinking hyaluronan gel designed for post-hysteroscopic endometrial healing and adhesion prevention.
+          </p>
+
+          <div class="hero-proof-strip">
+            <span>5 ml Pre-filled</span>
+            <span>44 Patents</span>
+            <span>40+ Countries</span>
+            <span>CE 0197</span>
+            <span>CDSCO Registered</span>
+          </div>
+
+          <div class="hero-cta-wrap">
+            <a href="#enquiry" class="hero-split-cta" aria-label="Request Product Information">
+              <span class="hero-split-cta__label">Request Product Info</span>
+              <span class="hero-split-cta__arrow" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -170,8 +212,127 @@
       </div>
     </div>
 
-    <!-- INTRODUCING MATEREGEN -->
-    <section class="section" id="product">
+    <!-- CONTACT / ENQUIRY SECTION (Placed Directly Below Hero for Instant Google Ads Conversions) -->
+    <section class="section enquiry-section" id="enquiry">
+      <div class="container">
+        <div class="enquiry-shell reveal">
+          <div class="enquiry-shell__info">
+            <span class="eyebrow eyebrow--light">ENQUIRY</span>
+            <h2 class="enquiry-shell__title">Discover MateRegen<sup>®</sup> for Your Clinical Practice</h2>
+            <p class="enquiry-shell__desc">
+              Connect with Hastra Healthcare for product information, clinical documentation, hospital pricing, and regional distribution enquiries.
+            </p>
+
+            <div class="direct-contact-list">
+              <a href="tel:+917012461442" class="direct-contact-item">
+                <span class="direct-contact-item__icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </span>
+                <div>
+                  <small>Direct Phone &amp; Clinical Desk</small>
+                  <strong>+91 70124 61442</strong>
+                </div>
+              </a>
+
+              <a href="https://wa.me/917012461442?text=Hello%20Hastra%20Healthcare%2C%20I%20would%20like%20to%20enquire%20about%20MateRegen%20Gel." target="_blank" rel="noopener noreferrer" class="direct-contact-item">
+                <span class="direct-contact-item__icon direct-contact-item__icon--wa" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .1 5.37.1 11.96c0 2.11.55 4.17 1.6 5.99L0 24l6.23-1.63a11.9 11.9 0 0 0 5.83 1.49h.01c6.59 0 11.96-5.37 11.96-11.96 0-3.2-1.24-6.2-3.51-8.42ZM12.07 21.84h-.01a9.89 9.89 0 0 1-5.04-1.38l-.36-.21-3.7.97.99-3.6-.24-.37a9.87 9.87 0 0 1-1.52-5.29c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.92 9.88Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
+                </span>
+                <div>
+                  <small>Instant WhatsApp Support</small>
+                  <strong>+91 70124 61442</strong>
+                </div>
+              </a>
+
+              <a href="mailto:info@hastrahealth.com" class="direct-contact-item">
+                <span class="direct-contact-item__icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                </span>
+                <div>
+                  <small>Official Email</small>
+                  <strong>info@hastrahealth.com</strong>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <div class="enquiry-form-card">
+            <form id="enquiryForm" novalidate>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="fullName">Full Name <span class="req">*</span></label>
+                  <input type="text" id="fullName" name="fullName" placeholder="Dr. / Mr. / Ms. Full Name" required autocomplete="name" />
+                </div>
+                <div class="form-field">
+                  <label for="hospital">Hospital / Clinic <span class="req">*</span></label>
+                  <input type="text" id="hospital" name="hospital" placeholder="Hospital or Clinic Name" required autocomplete="organization" />
+                </div>
+                <div class="form-field">
+                  <label for="designation">Designation</label>
+                  <input type="text" id="designation" name="designation" placeholder="e.g. Gynaecologist, IVF Specialist, Purchase Head" autocomplete="organization-title" />
+                </div>
+                <div class="form-field">
+                  <label for="phone">Phone Number <span class="req">*</span></label>
+                  <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" required autocomplete="tel" />
+                </div>
+                <div class="form-field">
+                  <label for="email">Email <span class="req">*</span></label>
+                  <input type="email" id="email" name="email" placeholder="name@hospital.com" required autocomplete="email" />
+                </div>
+                <div class="form-field">
+                  <label for="city">City <span class="req">*</span></label>
+                  <input type="text" id="city" name="city" placeholder="e.g. Kochi, Bengaluru, Mumbai" required autocomplete="address-level2" />
+                </div>
+              </div>
+
+              <div class="form-field form-field--full">
+                <label for="enquiryType">Enquiry Type <span class="req">*</span></label>
+                <select id="enquiryType" name="enquiryType" required>
+                  <option value="" disabled selected>Select an option</option>
+                  <option value="Product Information & Brochure">Product Information &amp; Clinical Brochure</option>
+                  <option value="Clinical Documentation & Trials">Clinical Documentation &amp; RCT Papers</option>
+                  <option value="Hospital / Institutional Pricing">Hospital / Institutional Pricing</option>
+                  <option value="Regional Distribution Enquiry">Regional Distribution Enquiry</option>
+                  <option value="Clinical Demo / Representative Visit">Clinical Demo / Representative Visit</option>
+                </select>
+              </div>
+
+              <p class="form-error" id="formError" role="alert" hidden></p>
+
+              <button type="submit" class="btn btn--primary btn--full btn--lg">
+                <span>REQUEST PRODUCT INFORMATION</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </button>
+
+              <p class="form-footnote">
+                Your details are kept confidential. Our clinical team typically responds within 2 business hours.
+              </p>
+            </form>
+
+            <!-- Success State -->
+            <div class="form-success" id="formSuccess" hidden>
+              <div class="form-success__icon" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <h3>Enquiry Ready to Send!</h3>
+              <p>Thank you, <strong id="successName"></strong>. For the fastest clinical response from Hastra Healthcare, send your pre-filled enquiry directly on WhatsApp or via email:</p>
+              <div class="form-success__actions">
+                <a id="waSubmitLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp btn--full btn--lg">
+                  Continue on WhatsApp (+91 70124 61442)
+                </a>
+                <a id="mailSubmitLink" href="#" class="btn btn--outline btn--full">
+                  Send via Email (info@hastrahealth.com)
+                </a>
+                <button type="button" id="resetFormBtn" class="btn-link">Submit another enquiry</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTRODUCING MATEREGEN (Directly Under Contact / Enquiry Section) -->
+    <section class="section product-section" id="product">
       <div class="container">
         <div class="intro-grid reveal">
           <div class="intro-grid__left">
@@ -329,23 +490,23 @@
               <tbody>
                 <tr>
                   <th scope="row">Efficacy</th>
-                  <td class="col-highlight"><strong>It is a jelly-like gel, and stably indwells in the uterine cavity</strong></td>
-                  <td>It is fluid like, and flowable</td>
+                  <td class="col-highlight" data-label="MateRegen®"><strong>It is a jelly-like gel, and stably indwells in the uterine cavity</strong></td>
+                  <td data-label="Normal Sodium Hyaluronate (HA)">It is fluid like, and flowable</td>
                 </tr>
                 <tr>
                   <th scope="row">Degradation</th>
-                  <td class="col-highlight"><strong>The time for complete degradation is 7–14 days</strong></td>
-                  <td>1–2 days (too fast, unmatched to the key stage of intima repair)</td>
+                  <td class="col-highlight" data-label="MateRegen®"><strong>The time for complete degradation is 7–14 days</strong></td>
+                  <td data-label="Normal Sodium Hyaluronate (HA)">1–2 days (too fast, unmatched to the key stage of intima repair)</td>
                 </tr>
                 <tr>
                   <th scope="row">Safety</th>
-                  <td class="col-highlight"><strong>Sterilization assurance level (SAL) &lt; 10<sup>-6</sup> (after steam sterilization)</strong></td>
-                  <td>~10<sup>-3</sup>, high risk of bacterial contamination</td>
+                  <td class="col-highlight" data-label="MateRegen®"><strong>Sterilization assurance level (SAL) &lt; 10<sup>-6</sup> (after steam sterilization)</strong></td>
+                  <td data-label="Normal Sodium Hyaluronate (HA)">~10<sup>-3</sup>, high risk of bacterial contamination</td>
                 </tr>
                 <tr>
                   <th scope="row">Applicability</th>
-                  <td class="col-highlight"><strong>Approved specially for use in uterine cavity surgery;</strong> able to continuously indwell in and isolate the uterine cavity; provides sufficient intervention therapy in the key stages of intimal repair</td>
-                  <td>No indications for intrauterine surgery; fails to indwell in and effectively isolate the uterine cavity; insufficient intervention therapy and undesirable effect</td>
+                  <td class="col-highlight" data-label="MateRegen®"><strong>Approved specially for use in uterine cavity surgery;</strong> able to continuously indwell in and isolate the uterine cavity; provides sufficient intervention therapy in the key stages of intimal repair</td>
+                  <td data-label="Normal Sodium Hyaluronate (HA)">No indications for intrauterine surgery; fails to indwell in and effectively isolate the uterine cavity; insufficient intervention therapy and undesirable effect</td>
                 </tr>
               </tbody>
             </table>
@@ -547,36 +708,38 @@
                     <h4>1. Endometrial thickness</h4>
                     <span class="p-badge">P &lt; 0.001</span>
                   </div>
-                  <table class="mini-table">
-                    <thead>
-                      <tr>
-                        <th>Metric</th>
-                        <th>MateRegen<sup>®</sup></th>
-                        <th>Control</th>
-                        <th>P</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td>Before operation (mm)</td>
-                        <td>6.35 ± 0.92</td>
-                        <td>6.28 ± 0.89</td>
-                        <td>0.245</td>
-                      </tr>
-                      <tr class="row-em">
-                        <td>Day of embryo transfer</td>
-                        <td><strong>7.97 ± 1.37</strong></td>
-                        <td>7.50 ± 0.60</td>
-                        <td><strong>&lt; 0.001</strong></td>
-                      </tr>
-                      <tr>
-                        <td>Avg. change (%)</td>
-                        <td><strong>+27.5%</strong></td>
-                        <td>+20.7%</td>
-                        <td>0.046</td>
-                      </tr>
-                    </tbody>
-                  </table>
+                  <div class="mini-table-wrap">
+                    <table class="mini-table">
+                      <thead>
+                        <tr>
+                          <th>Metric</th>
+                          <th>MateRegen<sup>®</sup></th>
+                          <th>Control</th>
+                          <th>P</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>Before operation (mm)</td>
+                          <td>6.35 ± 0.92</td>
+                          <td>6.28 ± 0.89</td>
+                          <td>0.245</td>
+                        </tr>
+                        <tr class="row-em">
+                          <td>Day of embryo transfer</td>
+                          <td><strong>7.97 ± 1.37</strong></td>
+                          <td>7.50 ± 0.60</td>
+                          <td><strong>&lt; 0.001</strong></td>
+                        </tr>
+                        <tr>
+                          <td>Avg. change (%)</td>
+                          <td><strong>+27.5%</strong></td>
+                          <td>+20.7%</td>
+                          <td>0.046</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
                 </div>
 
                 <!-- Pregnancy & implantation rates -->
@@ -687,125 +850,6 @@
                 <img src="assets/images/hysteroscope-step-3.jpg" alt="Step 3: Reconnect syringe and drive out remaining gel while withdrawing slightly" loading="lazy" />
               </div>
               <p>Connect the syringe again and drive out the remaining gel in the hysteroscope, withdrawing it very slightly.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ENQUIRY SECTION (GOOGLE ADS CONVERSION HUB) -->
-    <section class="section enquiry-section" id="enquiry">
-      <div class="container">
-        <div class="enquiry-shell reveal">
-          <div class="enquiry-shell__info">
-            <span class="eyebrow eyebrow--light">ENQUIRY</span>
-            <h2 class="enquiry-shell__title">Discover MateRegen<sup>®</sup> for Your Clinical Practice</h2>
-            <p class="enquiry-shell__desc">
-              Connect with Hastra Healthcare for product information, clinical documentation, hospital pricing, and regional distribution enquiries.
-            </p>
-
-            <div class="direct-contact-list">
-              <a href="tel:+917012461442" class="direct-contact-item">
-                <span class="direct-contact-item__icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                </span>
-                <div>
-                  <small>Direct Phone &amp; Clinical Desk</small>
-                  <strong>+91 70124 61442</strong>
-                </div>
-              </a>
-
-              <a href="https://wa.me/917012461442?text=Hello%20Hastra%20Healthcare%2C%20I%20would%20like%20to%20enquire%20about%20MateRegen%20Gel." target="_blank" rel="noopener noreferrer" class="direct-contact-item">
-                <span class="direct-contact-item__icon direct-contact-item__icon--wa" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .1 5.37.1 11.96c0 2.11.55 4.17 1.6 5.99L0 24l6.23-1.63a11.9 11.9 0 0 0 5.83 1.49h.01c6.59 0 11.96-5.37 11.96-11.96 0-3.2-1.24-6.2-3.51-8.42ZM12.07 21.84h-.01a9.89 9.89 0 0 1-5.04-1.38l-.36-.21-3.7.97.99-3.6-.24-.37a9.87 9.87 0 0 1-1.52-5.29c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.92 9.88Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
-                </span>
-                <div>
-                  <small>Instant WhatsApp Support</small>
-                  <strong>+91 70124 61442</strong>
-                </div>
-              </a>
-
-              <a href="mailto:info@hastrahealth.com" class="direct-contact-item">
-                <span class="direct-contact-item__icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                </span>
-                <div>
-                  <small>Official Email</small>
-                  <strong>info@hastrahealth.com</strong>
-                </div>
-              </a>
-            </div>
-          </div>
-
-          <div class="enquiry-form-card">
-            <form id="enquiryForm" novalidate>
-              <div class="form-grid">
-                <div class="form-field">
-                  <label for="fullName">Full Name <span class="req">*</span></label>
-                  <input type="text" id="fullName" name="fullName" placeholder="Dr. / Mr. / Ms. Full Name" required autocomplete="name" />
-                </div>
-                <div class="form-field">
-                  <label for="hospital">Hospital / Clinic <span class="req">*</span></label>
-                  <input type="text" id="hospital" name="hospital" placeholder="Hospital or Clinic Name" required autocomplete="organization" />
-                </div>
-                <div class="form-field">
-                  <label for="designation">Designation</label>
-                  <input type="text" id="designation" name="designation" placeholder="e.g. Gynaecologist, IVF Specialist, Purchase Head" autocomplete="organization-title" />
-                </div>
-                <div class="form-field">
-                  <label for="phone">Phone Number <span class="req">*</span></label>
-                  <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" required autocomplete="tel" />
-                </div>
-                <div class="form-field">
-                  <label for="email">Email <span class="req">*</span></label>
-                  <input type="email" id="email" name="email" placeholder="name@hospital.com" required autocomplete="email" />
-                </div>
-                <div class="form-field">
-                  <label for="city">City <span class="req">*</span></label>
-                  <input type="text" id="city" name="city" placeholder="e.g. Kochi, Bengaluru, Mumbai" required autocomplete="address-level2" />
-                </div>
-              </div>
-
-              <div class="form-field form-field--full">
-                <label for="enquiryType">Enquiry Type <span class="req">*</span></label>
-                <select id="enquiryType" name="enquiryType" required>
-                  <option value="" disabled selected>Select an option</option>
-                  <option value="Product Information & Brochure">Product Information &amp; Clinical Brochure</option>
-                  <option value="Clinical Documentation & Trials">Clinical Documentation &amp; RCT Papers</option>
-                  <option value="Hospital / Institutional Pricing">Hospital / Institutional Pricing</option>
-                  <option value="Regional Distribution Enquiry">Regional Distribution Enquiry</option>
-                  <option value="Clinical Demo / Representative Visit">Clinical Demo / Representative Visit</option>
-                </select>
-              </div>
-
-              <p class="form-error" id="formError" role="alert" hidden></p>
-
-              <button type="submit" class="btn btn--primary btn--full btn--lg">
-                <span>REQUEST PRODUCT INFORMATION</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-              </button>
-
-              <p class="form-footnote">
-                Your details are kept confidential. Our clinical team typically responds within 2 business hours.
-              </p>
-            </form>
-
-            <!-- Success State -->
-            <div class="form-success" id="formSuccess" hidden>
-              <div class="form-success__icon" aria-hidden="true">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-              </div>
-              <h3>Enquiry Ready to Send!</h3>
-              <p>Thank you, <strong id="successName"></strong>. For the fastest clinical response from Hastra Healthcare, send your pre-filled enquiry directly on WhatsApp or via email:</p>
-              <div class="form-success__actions">
-                <a id="waSubmitLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp btn--full btn--lg">
-                  Continue on WhatsApp (+91 70124 61442)
-                </a>
-                <a id="mailSubmitLink" href="#" class="btn btn--outline btn--full">
-                  Send via Email (info@hastrahealth.com)
-                </a>
-                <button type="button" id="resetFormBtn" class="btn-link">Submit another enquiry</button>
-              </div>
             </div>
           </div>
         </div>
