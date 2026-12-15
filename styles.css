@@ -782,6 +782,7 @@ p {
 .trial3-top-grid > *,
 .histology-card > *,
 .application-grid > *,
+.lap-layout > *,
 .enquiry-shell > * {
   min-width: 0;
 }
@@ -1537,17 +1538,180 @@ p {
   color: var(--accent-orange);
 }
 
-/* Laparoscopic / Open (Laparotomy) Application */
-.lap-steps-grid {
+/* Laparoscopic / Open (Laparotomy) Application — Elevated Split Design */
+.lap-layout {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 36px;
+  align-items: center;
 }
 
-.step-item--lap {
-  background: var(--teal-50);
+.lap-timeline {
+  position: relative;
   display: flex;
   flex-direction: column;
+  gap: 18px;
+}
+
+.lap-timeline::before {
+  content: '';
+  position: absolute;
+  left: 29px;
+  top: 34px;
+  bottom: 34px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--teal-500) 0%, #B8E5EC 100%);
+  z-index: 0;
+}
+
+.lap-step-card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  background: var(--white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.lap-step-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: #B4DEE5;
+}
+
+.lap-step-card--accent {
+  background: var(--teal-50);
+  border-color: #BFE6EC;
+}
+
+.lap-step-card__badge {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--teal-900);
+  color: #5EEAD4;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 6px 16px rgba(8, 51, 58, 0.16);
+}
+
+.lap-step-card--accent .lap-step-card__badge {
+  background: var(--teal-600);
+  color: var(--white);
+}
+
+.lap-step-card__body h3 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--teal-900);
+  margin-bottom: 6px;
+}
+
+.lap-step-card__body p {
+  font-size: 0.91rem;
+  color: var(--ink-700);
+  line-height: 1.62;
+}
+
+.lap-dose-badge {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 12px;
+  padding: 5px 13px;
+  border-radius: var(--radius-pill);
+  background: var(--white);
+  border: 1px solid #AEE0E8;
+  color: var(--teal-900);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.lap-visual-card {
+  background: var(--white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.lap-visual-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.lap-visual-tag {
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--teal-800);
+  background: var(--teal-100);
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+}
+
+.lap-visual-sub {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-500);
+}
+
+.lap-diagram-canvas {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid #D5ECF1;
+}
+
+.lap-diagram-canvas svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.lap-visual-card__footer {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.lap-mini-stat {
+  background: var(--teal-50);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 10px 12px;
+  text-align: center;
+}
+
+.lap-mini-stat strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--teal-900);
+}
+
+.lap-mini-stat span {
+  font-size: 0.72rem;
+  color: var(--ink-500);
 }
 
 .subsection-title {
@@ -2062,6 +2226,7 @@ p {
   }
   .intro-grid,
   .application-grid,
+  .lap-layout,
   .histology-card,
   .trial3-top-grid,
   .footer__grid {
@@ -2076,8 +2241,7 @@ p {
     gap: 16px;
   }
   .trial-card__charts,
-  .hysteroscope-grid,
-  .lap-steps-grid {
+  .hysteroscope-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -2306,6 +2470,30 @@ p {
   }
   .step-item {
     padding: 18px 16px;
+  }
+  .lap-timeline::before {
+    display: none;
+  }
+  .lap-step-card {
+    padding: 16px;
+    gap: 14px;
+  }
+  .lap-step-card__badge {
+    width: 36px;
+    height: 36px;
+    font-size: 0.86rem;
+  }
+  .lap-visual-card {
+    padding: 14px;
+  }
+  .lap-visual-card__footer {
+    gap: 8px;
+  }
+  .lap-mini-stat {
+    padding: 8px 6px;
+  }
+  .lap-mini-stat strong {
+    font-size: 0.78rem;
   }
   .clinical-note {
     padding: 14px 16px;

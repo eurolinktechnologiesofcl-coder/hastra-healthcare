@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261215c" />
+  <link rel="stylesheet" href="styles.css?v=20261215d" />
 </head>
 <body>
 
@@ -835,21 +835,189 @@
           </p>
         </div>
 
-        <div class="lap-steps-grid reveal">
-          <article class="step-item step-item--lap">
-            <div class="step-item__num">01</div>
-            <p>Complete the surgical procedure, including peritoneal lavage and aspiration, and achieve meticulous haemostasis.</p>
-          </article>
+        <div class="lap-layout reveal">
+          <!-- Left: Upgraded Vertical Timeline Steps (Only the 3 Points) -->
+          <div class="lap-timeline">
+            <article class="lap-step-card">
+              <div class="lap-step-card__badge">01</div>
+              <div class="lap-step-card__body">
+                <h3>Haemostasis &amp; Lavage</h3>
+                <p>Complete the surgical procedure, including peritoneal lavage and aspiration, and achieve meticulous haemostasis.</p>
+              </div>
+            </article>
 
-          <article class="step-item step-item--lap">
-            <div class="step-item__num">02</div>
-            <p>Apply the gel through the injection cannula, introduced via an accessory port, so that it covers all denuded or traumatised surfaces: myometrial incision sites, ovarian cortex after cystectomy, and peritoneal surfaces after adhesiolysis or excision of endometriosis. <strong>Recommended dose: 3 mL per 10 cm².</strong></p>
-          </article>
+            <article class="lap-step-card lap-step-card--accent">
+              <div class="lap-step-card__badge">02</div>
+              <div class="lap-step-card__body">
+                <h3>Targeted Gel Coverage</h3>
+                <p>Apply the gel through the injection cannula, introduced via an accessory port, so that it covers all denuded or traumatised surfaces: myometrial incision sites, ovarian cortex after cystectomy, and peritoneal surfaces after adhesiolysis or excision of endometriosis.</p>
+                <span class="lap-dose-badge">Recommended dose: 3 mL per 10 cm²</span>
+              </div>
+            </article>
 
-          <article class="step-item step-item--lap">
-            <div class="step-item__num">03</div>
-            <p>Do not irrigate or aspirate after application. Proceed to closure of port sites or abdominal wall.</p>
-          </article>
+            <article class="lap-step-card">
+              <div class="lap-step-card__badge">03</div>
+              <div class="lap-step-card__body">
+                <h3>Leave in Place &amp; Closure</h3>
+                <p>Do not irrigate or aspirate after application. Proceed to closure of port sites or abdominal wall.</p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Right: Bespoke Clinical Medical Illustration Card -->
+          <div class="lap-visual-card">
+            <div class="lap-visual-card__top">
+              <span class="lap-visual-tag">Abdomino-Pelvic Gel Barrier</span>
+              <span class="lap-visual-sub">3 / 5 mL Flexible Cannula</span>
+            </div>
+
+            <div class="lap-diagram-canvas">
+              <svg viewBox="0 0 540 420" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Medical illustration of MateRegen Gel applied via laparoscopic accessory port and flexible cannula onto abdomino-pelvic tissue surface">
+                <defs>
+                  <linearGradient id="lapBg" x1="0" y1="0" x2="540" y2="420" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#F2FAFC"/>
+                    <stop offset="100%" stop-color="#E3F4F8"/>
+                  </linearGradient>
+                  <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="95" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#F6D5C8"/>
+                    <stop offset="100%" stop-color="#EAB7A6"/>
+                  </linearGradient>
+                  <linearGradient id="trocarMetal" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#1E4B56"/>
+                    <stop offset="45%" stop-color="#4A8996"/>
+                    <stop offset="100%" stop-color="#0D343D"/>
+                  </linearGradient>
+                  <linearGradient id="cannulaGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#FFFFFF"/>
+                    <stop offset="50%" stop-color="#CBEFF5"/>
+                    <stop offset="100%" stop-color="#87D4E0"/>
+                  </linearGradient>
+                  <linearGradient id="tissueSurface" x1="270" y1="265" x2="270" y2="420" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#F1A79B"/>
+                    <stop offset="45%" stop-color="#DF8376"/>
+                    <stop offset="100%" stop-color="#C46258"/>
+                  </linearGradient>
+                  <linearGradient id="gelBarrier" x1="120" y1="230" x2="420" y2="305" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.72"/>
+                    <stop offset="50%" stop-color="#14B8A6" stop-opacity="0.82"/>
+                    <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0.7"/>
+                  </linearGradient>
+                  <linearGradient id="gelHighlight" x1="150" y1="242" x2="360" y2="275" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85"/>
+                    <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.05"/>
+                  </linearGradient>
+                  <radialGradient id="gelGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.34"/>
+                    <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+
+                <!-- Soft Clinical Backdrop -->
+                <rect width="540" height="420" rx="18" fill="url(#lapBg)"/>
+
+                <!-- Subtle Medical Grid Dots -->
+                <g opacity="0.22" fill="#0E8A96">
+                  <circle cx="48" cy="140" r="1.8"/><circle cx="78" cy="140" r="1.8"/><circle cx="108" cy="140" r="1.8"/>
+                  <circle cx="48" cy="170" r="1.8"/><circle cx="78" cy="170" r="1.8"/><circle cx="108" cy="170" r="1.8"/>
+                  <circle cx="445" cy="145" r="1.8"/><circle cx="475" cy="145" r="1.8"/><circle cx="505" cy="145" r="1.8"/>
+                  <circle cx="445" cy="175" r="1.8"/><circle cx="475" cy="175" r="1.8"/><circle cx="505" cy="175" r="1.8"/>
+                </g>
+
+                <!-- Upper Abdominal Wall Cutaway Arc -->
+                <path d="M0 0 H540 V68 C430 92 110 92 0 68 Z" fill="url(#wallGrad)"/>
+                <path d="M0 68 C110 92 430 92 540 68" stroke="#D59584" stroke-width="2.5" fill="none"/>
+
+                <!-- Accessory Trocar Port Assembly (angled from top-right) -->
+                <g transform="translate(335, 18) rotate(22)">
+                  <!-- Trocar Collar Head -->
+                  <rect x="-24" y="0" width="48" height="20" rx="6" fill="#08333A"/>
+                  <rect x="-18" y="4" width="36" height="6" rx="3" fill="#2DD4BF" opacity="0.55"/>
+                  <!-- Trocar Sleeve Shaft -->
+                  <rect x="-11" y="20" width="22" height="92" rx="4" fill="url(#trocarMetal)"/>
+                  <rect x="-4" y="20" width="4" height="90" fill="#FFFFFF" opacity="0.28"/>
+                  <!-- Flexible Delivery Cannula Emerging Through Trocar -->
+                  <path d="M-3.5 110 L-3.5 215 Q-3.5 232 -18 242" stroke="url(#cannulaGrad)" stroke-width="7" stroke-linecap="round" fill="none"/>
+                  <path d="M-3.5 110 L-3.5 215 Q-3.5 232 -18 242" stroke="#0E8A96" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="0.55"/>
+                  <!-- Gel Stream Exiting Cannula Tip -->
+                  <circle cx="-24" cy="247" r="6" fill="#14B8A6" opacity="0.85"/>
+                  <circle cx="-32" cy="256" r="4.5" fill="#38BDF8" opacity="0.75"/>
+                </g>
+
+                <!-- Luminous Halo Behind Gel Coating -->
+                <ellipse cx="262" cy="282" rx="185" ry="52" fill="url(#gelGlow)"/>
+
+                <!-- Lower Pelvic / Myometrial Tissue Surface -->
+                <path d="M0 318 C95 276 195 268 272 272 C358 276 452 288 540 322 V420 H0 Z" fill="url(#tissueSurface)"/>
+                <!-- Subtle Tissue Contour Lines -->
+                <path d="M25 344 C135 308 380 310 515 348" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2" fill="none"/>
+                <path d="M40 374 C165 344 365 346 495 378" stroke="#9F3F38" stroke-opacity="0.2" stroke-width="2" fill="none"/>
+
+                <!-- Traumatised / Incision Target Zone Under Gel -->
+                <path d="M168 286 Q262 274 358 290" stroke="#A63D38" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 6" opacity="0.65"/>
+
+                <!-- Translucent 3D MateRegen Crosslinked Hydrogel Barrier Layer -->
+                <path d="M98 292 C142 252 212 240 278 244 C344 248 408 264 442 296 C418 308 340 296 270 294 C196 292 128 306 98 292 Z" fill="url(#gelBarrier)" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="1.8"/>
+                <!-- Specular Glass Sheen on Top of Gel Dome -->
+                <path d="M148 268 C196 248 274 246 346 260 C310 264 214 264 148 268 Z" fill="url(#gelHighlight)"/>
+
+                <!-- 3D Crosslinked Hyaluronan Micro-Nodes Inside Gel Layer -->
+                <g stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.1">
+                  <line x1="175" y1="278" x2="215" y2="266"/>
+                  <line x1="215" y1="266" x2="258" y2="278"/>
+                  <line x1="258" y1="278" x2="305" y2="265"/>
+                  <line x1="305" y1="265" x2="352" y2="279"/>
+                  <line x1="215" y1="266" x2="256" y2="256"/>
+                  <line x1="256" y1="256" x2="305" y2="265"/>
+                </g>
+                <g fill="#FFFFFF" opacity="0.88">
+                  <circle cx="175" cy="278" r="3.4"/>
+                  <circle cx="215" cy="266" r="4.2"/>
+                  <circle cx="256" cy="256" r="3.2"/>
+                  <circle cx="258" cy="278" r="4.5"/>
+                  <circle cx="305" cy="265" r="4.0"/>
+                  <circle cx="352" cy="279" r="3.4"/>
+                </g>
+
+                <!-- Crisp Clean Callout Labels -->
+                <!-- Label 1: Accessory Port -->
+                <line x1="358" y1="68" x2="410" y2="54" stroke="#08333A" stroke-width="1.3" stroke-dasharray="3 3"/>
+                <circle cx="358" cy="68" r="3.2" fill="#08333A"/>
+                <rect x="410" y="38" width="114" height="30" rx="8" fill="#FFFFFF" fill-opacity="0.94" stroke="#CBE4EA"/>
+                <text x="467" y="57" text-anchor="middle" fill="#08333A" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700">Accessory Port</text>
+
+                <!-- Label 2: Flexible Cannula -->
+                <line x1="286" y1="162" x2="206" y2="146" stroke="#0E8A96" stroke-width="1.3" stroke-dasharray="3 3"/>
+                <circle cx="286" cy="162" r="3.2" fill="#0E8A96"/>
+                <rect x="34" y="130" width="172" height="30" rx="8" fill="#FFFFFF" fill-opacity="0.94" stroke="#CBE4EA"/>
+                <text x="120" y="149" text-anchor="middle" fill="#08333A" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700">Flexible Delivery Cannula</text>
+
+                <!-- Label 3: MateRegen Gel Barrier -->
+                <line x1="176" y1="252" x2="145" y2="210" stroke="#0E8A96" stroke-width="1.3" stroke-dasharray="3 3"/>
+                <circle cx="176" cy="252" r="3.2" fill="#0E8A96"/>
+                <rect x="26" y="182" width="186" height="32" rx="8" fill="#08333A"/>
+                <text x="119" y="202" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700">MateRegen® Barrier Film</text>
+
+                <!-- Label 4: Target Tissue Surface -->
+                <rect x="166" y="352" width="208" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.92"/>
+                <text x="270" y="371" text-anchor="middle" fill="#8A342F" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700">Target Abdomino-Pelvic Surface</text>
+              </svg>
+            </div>
+
+            <div class="lap-visual-card__footer">
+              <div class="lap-mini-stat">
+                <strong>3 mL / 10 cm²</strong>
+                <span>Target Dosage</span>
+              </div>
+              <div class="lap-mini-stat">
+                <strong>7–14 Days</strong>
+                <span>Bioresorbable</span>
+              </div>
+              <div class="lap-mini-stat">
+                <strong>No Irrigation</strong>
+                <span>Leave in Place</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
