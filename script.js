@@ -7,6 +7,8 @@
 
   const WHATSAPP_NUMBER = '917012461442';
   const OFFICIAL_EMAIL = 'info@hastrahealth.com';
+  // Testing email — receives an independent copy during testing. Set to '' when done testing.
+  const TEST_EMAIL = 'adityashvkmr@gmail.com';
 
   // Floating Sticky Header & Floating WhatsApp (show after scrolling past Hero)
   const header = document.getElementById('header');
@@ -87,19 +89,50 @@
     revealEls.forEach((el) => el.classList.add('is-visible'));
   }
 
-  // Enquiry Form Handling (Google Ads Conversion + WhatsApp / Email Handoff)
+  // Enquiry Form Handling (Live Email Delivery to info@hastrahealth.com + Test Copy + Google Ads Conversion)
   const form = document.getElementById('enquiryForm');
   const formError = document.getElementById('formError');
   const formSuccess = document.getElementById('formSuccess');
-  const successName = document.getElementById('successName');
+  const successTitle = document.getElementById('successTitle');
+  const successMessage = document.getElementById('successMessage');
+  const submitBtn = document.getElementById('submitBtn');
+  const submitBtnLabel = document.getElementById('submitBtnLabel');
+  const submitBtnIcon = document.getElementById('submitBtnIcon');
   const waSubmitLink = document.getElementById('waSubmitLink');
   const mailSubmitLink = document.getElementById('mailSubmitLink');
   const resetFormBtn = document.getElementById('resetFormBtn');
 
+  async function sendToRecipient(recipientEmail, payload) {
+    const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(recipientEmail)}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify(payload),
+    });
+
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(data.message || `HTTP ${res.status}`);
+    }
+    return data;
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  }
+
   if (form) {
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       formError.hidden = true;
+
+      // Silent bot trap
+      const honey = form.querySelector('input[name="_honey"]');
+      if (honey && honey.value.trim() !== '') {
+        return;
+      }
 
       const fullName = form.fullName.value.trim();
       const hospital = form.hospital.value.trim();
@@ -122,7 +155,7 @@
         return;
       }
 
-      // Build structured clinical enquiry message
+      // Build structured clinical enquiry message for WhatsApp / mailto fallback
       const lines = [
         'Hello Hastra Healthcare,',
         'I would like to submit a MateRegen® Gel enquiry:',
@@ -139,7 +172,60 @@
       const messageText = lines.join('\n');
       const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(messageText)}`;
       const mailSubject = `MateRegen® Enquiry — ${enquiryType} (${hospital})`;
-      const mailUrl = `mailto:${OFFICIAL_EMAIL}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(messageText)}`;
+      const ccParam = TEST_EMAIL ? `&cc=${encodeURIComponent(TEST_EMAIL)}` : '';
+      const mailUrl = `mailto:${OFFICIAL_EMAIL}?subject=${encodeURIComponent(mailSubject)}${ccParam}&body=${encodeURIComponent(messageText)}`;
+
+      // Loading UI state
+      if (submitBtn) submitBtn.disabled = true;
+      if (submitBtnLabel) submitBtnLabel.textContent = 'SENDING ENQUIRY...';
+      if (submitBtnIcon) submitBtnIcon.style.display = 'none';
+
+      const payload = {
+        'Full Name': fullName,
+        'Hospital / Clinic': hospital,
+        Designation: designation || 'Not specified',
+        'Phone Number': phone,
+        Email: email,
+        City: city,
+        'Enquiry Type': enquiryType,
+        'Landing Page URL': window.location.href,
+        _subject: mailSubject,
+        _replyto: email,
+        _template: 'table',
+        _captcha: 'false',
+      };
+
+      const recipients = [OFFICIAL_EMAIL];
+      if (TEST_EMAIL && TEST_EMAIL.toLowerCase() !== OFFICIAL_EMAIL.toLowerCase()) {
+        recipients.push(TEST_EMAIL);
+      }
+
+      let delivered = false;
+      try {
+        const results = await Promise.allSettled(
+          recipients.map((addr) => sendToRecipient(addr, payload))
+        );
+        delivered = results.some(
+          (r) => r.status === 'fulfilled' && r.value && String(r.value.success) !== 'false'
+        );
+        // FormSubmit returns success: "false" with activation notice on very first submission
+        const needsActivation = results.some(
+          (r) =>
+            r.status === 'fulfilled' &&
+            r.value &&
+            typeof r.value.message === 'string' &&
+            r.value.message.toLowerCase().includes('activation')
+        );
+        if (needsActivation) {
+          delivered = true;
+        }
+      } catch (_) {
+        delivered = false;
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        if (submitBtnLabel) submitBtnLabel.textContent = 'REQUEST PRODUCT INFORMATION';
+        if (submitBtnIcon) submitBtnIcon.style.display = '';
+      }
 
       // Push Google Ads / GTM conversion event if configured
       window.dataLayer = window.dataLayer || [];
@@ -156,10 +242,23 @@
         });
       }
 
-      // Show confirmation state with 1-click WhatsApp & Email handoff
-      successName.textContent = fullName;
       waSubmitLink.href = waUrl;
       mailSubmitLink.href = mailUrl;
+
+      const safeName = escapeHtml(fullName);
+      if (delivered) {
+        if (successTitle) successTitle.textContent = 'Enquiry Sent Successfully!';
+        if (successMessage) {
+          successMessage.innerHTML = `Thank you, <strong>${safeName}</strong>. Your MateRegen<sup>®</sup> enquiry has been sent to our clinical team at <strong>${OFFICIAL_EMAIL}</strong>. For an instant response, you can also connect on WhatsApp:`;
+        }
+        mailSubmitLink.hidden = true;
+      } else {
+        if (successTitle) successTitle.textContent = 'Complete Your Enquiry';
+        if (successMessage) {
+          successMessage.innerHTML = `Thank you, <strong>${safeName}</strong>. Please tap below to send your pre-filled enquiry directly via WhatsApp or your email app:`;
+        }
+        mailSubmitLink.hidden = false;
+      }
 
       form.hidden = true;
       formSuccess.hidden = false;

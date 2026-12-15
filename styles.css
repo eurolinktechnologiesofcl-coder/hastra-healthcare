@@ -264,6 +264,12 @@ p {
   width: 100%;
 }
 
+.btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
 .btn--primary {
   background: var(--accent-orange);
   color: var(--white);

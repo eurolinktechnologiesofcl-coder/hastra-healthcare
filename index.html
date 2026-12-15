@@ -258,6 +258,8 @@
 
           <div class="enquiry-form-card">
             <form id="enquiryForm" novalidate>
+              <!-- Honeypot anti-spam field -->
+              <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
               <div class="form-grid">
                 <div class="form-field">
                   <label for="fullName">Full Name <span class="req">*</span></label>
@@ -299,9 +301,9 @@
 
               <p class="form-error" id="formError" role="alert" hidden></p>
 
-              <button type="submit" class="btn btn--primary btn--full btn--lg">
-                <span>REQUEST PRODUCT INFORMATION</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              <button type="submit" id="submitBtn" class="btn btn--primary btn--full btn--lg">
+                <span id="submitBtnLabel">REQUEST PRODUCT INFORMATION</span>
+                <svg id="submitBtnIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
               </button>
 
               <p class="form-footnote">
@@ -314,14 +316,14 @@
               <div class="form-success__icon" aria-hidden="true">
                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
               </div>
-              <h3>Enquiry Ready to Send!</h3>
-              <p>Thank you, <strong id="successName"></strong>. For the fastest clinical response from Hastra Healthcare, send your pre-filled enquiry directly on WhatsApp or via email:</p>
+              <h3 id="successTitle">Enquiry Sent Successfully!</h3>
+              <p id="successMessage">Thank you, <strong id="successName"></strong>. Your MateRegen<sup>®</sup> enquiry has been received by our clinical team at Hastra Healthcare. Need an immediate response?</p>
               <div class="form-success__actions">
                 <a id="waSubmitLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp btn--full btn--lg">
-                  Continue on WhatsApp (+91 70124 61442)
+                  Chat on WhatsApp (+91 70124 61442)
                 </a>
-                <a id="mailSubmitLink" href="#" class="btn btn--outline btn--full">
-                  Send via Email (info@hastrahealth.com)
+                <a id="mailSubmitLink" href="#" class="btn btn--outline btn--full" hidden>
+                  Send Directly via Email App
                 </a>
                 <button type="button" id="resetFormBtn" class="btn-link">Submit another enquiry</button>
               </div>
