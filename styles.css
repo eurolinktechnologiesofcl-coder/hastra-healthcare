@@ -179,23 +179,43 @@ p {
   gap: 10px;
 }
 
+.brand__logo-img {
+  height: 32px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.brand__logo-img--hero {
+  height: 34px;
+}
+
+.brand--light .brand__logo-img {
+  filter: brightness(0) invert(1);
+}
+
 .brand__text {
   display: flex;
   align-items: baseline;
   gap: 6px;
   font-family: var(--font-display);
   font-size: 1.05rem;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
+}
+
+.brand__text--hero {
+  font-size: 1.12rem;
 }
 
 .brand__primary {
   font-weight: 800;
-  color: var(--teal-600);
+  color: #062A3B;
 }
 
 .brand__secondary {
-  font-weight: 600;
-  color: var(--teal-900);
+  font-weight: 400;
+  color: #355868;
 }
 
 .brand--light .brand__primary {
@@ -1496,7 +1516,7 @@ p {
   padding: 16px 22px;
   border-radius: var(--radius-md);
   font-size: 0.92rem;
-  margin-bottom: 48px;
+  margin-bottom: 0;
 }
 
 .clinical-note svg {
@@ -2048,8 +2068,16 @@ p {
   .header__actions .btn--primary {
     display: none;
   }
-  .brand__text {
-    font-size: 0.94rem;
+  .brand__logo-img {
+    height: 26px;
+  }
+  .brand__logo-img--hero {
+    height: 28px;
+  }
+  .brand__text,
+  .brand__text--hero {
+    font-size: 0.9rem;
+    letter-spacing: 0.06em;
   }
   .section {
     padding: 52px 0;
