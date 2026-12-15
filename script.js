@@ -102,7 +102,29 @@
   const mailSubmitLink = document.getElementById('mailSubmitLink');
   const resetFormBtn = document.getElementById('resetFormBtn');
 
-  async function sendToRecipient(recipientEmail, payload) {
+  async function sendViaPhpMailer(fields) {
+    const res = await fetch('send-enquiry.php', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify(fields),
+    });
+
+    const contentType = res.headers.get('content-type') || '';
+    if (!contentType.includes('application/json')) {
+      throw new Error('PHP endpoint not active on this host');
+    }
+
+    const data = await res.json();
+    if (!res.ok || !data.success) {
+      throw new Error(data.message || `HTTP ${res.status}`);
+    }
+    return data;
+  }
+
+  async function sendToFormSubmit(recipientEmail, payload) {
     const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(recipientEmail)}`, {
       method: 'POST',
       headers: {
@@ -202,25 +224,31 @@
 
       let delivered = false;
       try {
-        const results = await Promise.allSettled(
-          recipients.map((addr) => sendToRecipient(addr, payload))
-        );
-        delivered = results.some(
-          (r) => r.status === 'fulfilled' && r.value && String(r.value.success) !== 'false'
-        );
-        // FormSubmit returns success: "false" with activation notice on very first submission
-        const needsActivation = results.some(
-          (r) =>
-            r.status === 'fulfilled' &&
-            r.value &&
-            typeof r.value.message === 'string' &&
-            r.value.message.toLowerCase().includes('activation')
-        );
-        if (needsActivation) {
-          delivered = true;
-        }
+        // 1. Primary: Hostinger PHP Gmail SMTP endpoint (zero activation required)
+        await sendViaPhpMailer({
+          fullName,
+          hospital,
+          designation,
+          phone,
+          email,
+          city,
+          enquiryType,
+          sourceUrl: window.location.href,
+          _honey: '',
+        });
+        delivered = true;
       } catch (_) {
-        delivered = false;
+        // 2. Automatic fallback for non-PHP static hosting (GitHub Pages / Netlify / Vercel)
+        try {
+          const results = await Promise.allSettled(
+            recipients.map((addr) => sendToFormSubmit(addr, payload))
+          );
+          delivered = results.some(
+            (r) => r.status === 'fulfilled' && r.value && String(r.value.success) !== 'false'
+          );
+        } catch (__) {
+          delivered = false;
+        }
       } finally {
         if (submitBtn) submitBtn.disabled = false;
         if (submitBtnLabel) submitBtnLabel.textContent = 'REQUEST PRODUCT INFORMATION';
