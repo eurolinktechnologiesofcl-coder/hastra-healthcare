@@ -7,6 +7,7 @@
 declare(strict_types=1);
 
 header('Content-Type: application/json; charset=UTF-8');
+header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
 header('X-Content-Type-Options: nosniff');
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
@@ -288,3 +289,4 @@ try {
         'message' => 'Unable to send email at this moment.',
     ]);
 }
+
