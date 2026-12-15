@@ -650,12 +650,12 @@ p {
 
 .hero-display {
   font-family: var(--font-display);
-  font-size: clamp(2.65rem, 5.4vw, 4.75rem);
+  font-size: clamp(2.3rem, 4.5vw, 4.05rem);
   font-weight: 800;
-  line-height: 1.02;
+  line-height: 1.03;
   letter-spacing: -0.035em;
   color: #062A3B;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 .hero-lead {
@@ -1537,6 +1537,114 @@ p {
   color: var(--accent-orange);
 }
 
+/* Laparoscopic / Open (Laparotomy) Application */
+.protocol-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.protocol-pill-card {
+  background: var(--teal-900);
+  color: var(--white);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: var(--shadow-sm);
+}
+
+.protocol-pill-card__badge {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  color: #5EEAD4;
+  text-transform: uppercase;
+}
+
+.protocol-pill-card p {
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.88);
+  line-height: 1.5;
+}
+
+.protocol-pill-card strong {
+  color: #FFFFFF;
+}
+
+.lap-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 26px;
+}
+
+.step-item--lap {
+  background: var(--teal-50);
+  display: flex;
+  flex-direction: column;
+}
+
+.step-item__heading {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--teal-900);
+  margin-bottom: 8px;
+}
+
+.dose-chip {
+  margin-top: 14px;
+  display: inline-flex;
+  width: fit-content;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--teal-100);
+  border: 1px solid #BEE5EB;
+  color: var(--teal-900);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.precautions-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  border-radius: var(--radius-md);
+  padding: 18px 22px;
+  color: #7F1D1D;
+}
+
+.precautions-box__icon {
+  color: #DC2626;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.precautions-box__body h4 {
+  font-size: 0.92rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #991B1B;
+  margin-bottom: 8px;
+}
+
+.precautions-box__body ul {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
 .subsection-title {
   font-size: 1.5rem;
   font-weight: 800;
@@ -2063,7 +2171,9 @@ p {
     gap: 16px;
   }
   .trial-card__charts,
-  .hysteroscope-grid {
+  .hysteroscope-grid,
+  .protocol-strip,
+  .lap-steps-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -2130,8 +2240,8 @@ p {
     margin-bottom: 12px;
   }
   .hero-display {
-    font-size: clamp(2.1rem, 9vw, 2.75rem);
-    line-height: 1.05;
+    font-size: clamp(1.95rem, 8.2vw, 2.55rem);
+    line-height: 1.06;
     margin-bottom: 14px;
   }
   .hero-mobile-banner {
