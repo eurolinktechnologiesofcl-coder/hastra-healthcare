@@ -325,6 +325,7 @@
   // Clinician Testimonials Autoplay Slider + Lite YouTube Embed
   // =========================================================================
   const sliderRoot = document.getElementById('testimonialSlider');
+  const sliderViewport = document.getElementById('testimonialViewport');
   const sliderTrack = document.getElementById('testimonialTrack');
   const sliderDots = document.getElementById('sliderDots');
   const sliderCounter = document.getElementById('sliderCounter');
@@ -346,6 +347,14 @@
       return String(n).padStart(2, '0');
     }
 
+    function syncHeight() {
+      if (!sliderViewport || !slides[currentIndex]) return;
+      const h = slides[currentIndex].offsetHeight;
+      if (h > 0) {
+        sliderViewport.style.height = `${h}px`;
+      }
+    }
+
     function buildDots() {
       if (!sliderDots) return;
       sliderDots.innerHTML = '';
@@ -363,6 +372,7 @@
 
     function updateUI() {
       sliderTrack.style.transform = `translateX(-${currentIndex * 100}%)`;
+      syncHeight();
       if (sliderCounter) {
         sliderCounter.textContent = `${pad2(currentIndex + 1)} / ${pad2(total)}`;
       }
@@ -421,6 +431,7 @@
 
     sliderRoot.querySelectorAll('details').forEach((det) => {
       det.addEventListener('toggle', () => {
+        syncHeight();
         if (det.open) {
           lockedByMedia = true;
           stopAutoplay();
@@ -430,6 +441,12 @@
         }
       });
     });
+
+    window.addEventListener('resize', syncHeight, { passive: true });
+    if ('ResizeObserver' in window) {
+      const ro = new ResizeObserver(syncHeight);
+      slides.forEach((slide) => ro.observe(slide));
+    }
 
     // Touch swipe support on mobile
     let touchStartX = 0;

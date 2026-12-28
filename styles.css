@@ -1770,10 +1770,12 @@ p {
 .testimonial-viewport {
   overflow: hidden;
   border-radius: var(--radius-lg);
+  transition: height 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .testimonial-track {
   display: flex;
+  align-items: flex-start;
   transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
@@ -1788,11 +1790,11 @@ p {
   background: var(--white);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  padding: 32px;
+  padding: 28px 32px;
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
-  gap: 32px;
-  align-items: start;
+  gap: 28px;
+  align-items: center;
   box-shadow: var(--shadow-md);
 }
 
@@ -2022,7 +2024,7 @@ p {
   overflow: hidden;
   border: 1px solid var(--border-subtle);
   background: #F4FBFC;
-  height: 480px;
+  height: 440px;
 }
 
 .t-ig-frame iframe {
