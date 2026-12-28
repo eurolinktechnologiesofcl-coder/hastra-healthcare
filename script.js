@@ -320,5 +320,167 @@
       form.hidden = false;
     });
   }
+
+  // =========================================================================
+  // Clinician Testimonials Autoplay Slider + Lite YouTube Embed
+  // =========================================================================
+  const sliderRoot = document.getElementById('testimonialSlider');
+  const sliderTrack = document.getElementById('testimonialTrack');
+  const sliderDots = document.getElementById('sliderDots');
+  const sliderCounter = document.getElementById('sliderCounter');
+  const prevBtn = document.getElementById('sliderPrev');
+  const nextBtn = document.getElementById('sliderNext');
+
+  if (sliderRoot && sliderTrack) {
+    const slides = Array.from(sliderTrack.querySelectorAll('.testimonial-slide'));
+    const total = slides.length;
+    const AUTOPLAY_MS = 6500;
+    const prefersReduced =
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let currentIndex = 0;
+    let timerId = null;
+    let lockedByMedia = false;
+
+    function pad2(n) {
+      return String(n).padStart(2, '0');
+    }
+
+    function buildDots() {
+      if (!sliderDots) return;
+      sliderDots.innerHTML = '';
+      slides.forEach((_, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'slider-dot' + (idx === currentIndex ? ' is-active' : '');
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-label', `Go to testimonial ${idx + 1} of ${total}`);
+        btn.setAttribute('aria-selected', String(idx === currentIndex));
+        btn.addEventListener('click', () => goTo(idx, true));
+        sliderDots.appendChild(btn);
+      });
+    }
+
+    function updateUI() {
+      sliderTrack.style.transform = `translateX(-${currentIndex * 100}%)`;
+      if (sliderCounter) {
+        sliderCounter.textContent = `${pad2(currentIndex + 1)} / ${pad2(total)}`;
+      }
+      if (sliderDots) {
+        const dots = sliderDots.querySelectorAll('.slider-dot');
+        dots.forEach((dot, idx) => {
+          dot.classList.remove('is-active');
+          // Force reflow so the CSS progress bar restarts cleanly on active slide
+          if (idx === currentIndex) {
+            void dot.offsetWidth;
+            dot.classList.add('is-active');
+          }
+          dot.setAttribute('aria-selected', String(idx === currentIndex));
+        });
+      }
+    }
+
+    function stopAutoplay() {
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+      sliderRoot.classList.add('is-paused');
+    }
+
+    function startAutoplay() {
+      if (prefersReduced || lockedByMedia || total <= 1) return;
+      stopAutoplay();
+      sliderRoot.classList.remove('is-paused');
+      timerId = setInterval(() => {
+        currentIndex = (currentIndex + 1) % total;
+        updateUI();
+      }, AUTOPLAY_MS);
+    }
+
+    function goTo(index, userTriggered) {
+      currentIndex = (index + total) % total;
+      updateUI();
+      if (userTriggered) {
+        startAutoplay();
+      }
+    }
+
+    if (prevBtn) prevBtn.addEventListener('click', () => goTo(currentIndex - 1, true));
+    if (nextBtn) nextBtn.addEventListener('click', () => goTo(currentIndex + 1, true));
+
+    // Pause while hovering, focused, or reading expanded details
+    sliderRoot.addEventListener('mouseenter', stopAutoplay);
+    sliderRoot.addEventListener('mouseleave', startAutoplay);
+    sliderRoot.addEventListener('focusin', stopAutoplay);
+    sliderRoot.addEventListener('focusout', () => {
+      if (!sliderRoot.contains(document.activeElement)) {
+        startAutoplay();
+      }
+    });
+
+    sliderRoot.querySelectorAll('details').forEach((det) => {
+      det.addEventListener('toggle', () => {
+        if (det.open) {
+          lockedByMedia = true;
+          stopAutoplay();
+        } else {
+          lockedByMedia = false;
+          startAutoplay();
+        }
+      });
+    });
+
+    // Touch swipe support on mobile
+    let touchStartX = 0;
+    let touchDeltaX = 0;
+    sliderTrack.addEventListener(
+      'touchstart',
+      (e) => {
+        touchStartX = e.touches[0].clientX;
+        touchDeltaX = 0;
+        stopAutoplay();
+      },
+      { passive: true }
+    );
+    sliderTrack.addEventListener(
+      'touchmove',
+      (e) => {
+        touchDeltaX = e.touches[0].clientX - touchStartX;
+      },
+      { passive: true }
+    );
+    sliderTrack.addEventListener('touchend', () => {
+      if (Math.abs(touchDeltaX) > 48) {
+        goTo(touchDeltaX < 0 ? currentIndex + 1 : currentIndex - 1, true);
+      } else {
+        startAutoplay();
+      }
+    });
+
+    // Click-to-play Lite YouTube Embed (pauses autoplay while video plays)
+    sliderRoot.querySelectorAll('.yt-lite').forEach((card) => {
+      const activate = () => {
+        const ytId = card.getAttribute('data-yt-id');
+        if (!ytId || card.dataset.loaded === '1') return;
+        card.dataset.loaded = '1';
+        lockedByMedia = true;
+        stopAutoplay();
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube.com/embed/${encodeURIComponent(ytId)}?autoplay=1&rel=0`;
+        iframe.title = 'Expert Clinical Video — MateRegen® Gel';
+        iframe.allow =
+          'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        iframe.allowFullscreen = true;
+        card.innerHTML = '';
+        card.appendChild(iframe);
+      };
+      card.addEventListener('click', activate);
+    });
+
+    buildDots();
+    updateUI();
+    startAutoplay();
+  }
 })();
 
