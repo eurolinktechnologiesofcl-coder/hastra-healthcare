@@ -275,26 +275,31 @@
         if (submitBtnIcon) submitBtnIcon.style.display = '';
       }
 
-      // Push Google Ads / GTM conversion event if configured
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({
-        event: 'materegen_enquiry_submit',
-        enquiry_type: enquiryType,
-        city: city,
-      });
-
-      if (typeof window.gtag === 'function') {
-        window.gtag('event', 'generate_lead', {
-          event_category: 'MateRegen Landing Page',
-          event_label: enquiryType,
-        });
-      }
-
       waSubmitLink.href = waUrl;
       mailSubmitLink.href = mailUrl;
 
       const safeName = escapeHtml(fullName);
       if (delivered) {
+        // Meta Pixel Lead event — fires ONLY after confirmed successful submission
+        if (typeof window.fbq === 'function') {
+          window.fbq('track', 'Lead');
+        }
+
+        // Push Google Ads / GTM conversion event if configured
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          event: 'materegen_enquiry_submit',
+          enquiry_type: enquiryType,
+          city: city,
+        });
+
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'generate_lead', {
+            event_category: 'MateRegen Landing Page',
+            event_label: enquiryType,
+          });
+        }
+
         if (successTitle) successTitle.textContent = 'Enquiry Sent Successfully!';
         if (successMessage) {
           successMessage.innerHTML = `Thank you, <strong>${safeName}</strong>. Your MateRegen<sup>®</sup> enquiry has been sent to our clinical team at <strong>${OFFICIAL_EMAIL}</strong>. For an instant response, you can also connect on WhatsApp:`;
